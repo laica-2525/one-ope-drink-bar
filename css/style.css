@@ -1,0 +1,194 @@
+:root {
+  --wood-dark: #1c120c;
+  --wood-mid: #2c1d14;
+  --wood-light: #3e291c;
+  --lantern-orange: #ff7b1c;
+  --beer-gold: #fbbf24;
+  --neon-red: #ff2e4c;
+  --paper-bg: #fdf8ee;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
+  background-color: var(--wood-dark);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 160, 80, 0.025) 0px,
+      rgba(255, 160, 80, 0.025) 2px,
+      transparent 2px,
+      transparent 48px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(255, 123, 28, 0.16), transparent 65%),
+    linear-gradient(180deg, #24160e 0%, #150d08 100%);
+  color: #fef3c7;
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* 提灯グロー＆フィーバー演出 */
+.fever-active {
+  animation: feverBgPulse 0.6s infinite alternate;
+}
+@keyframes feverBgPulse {
+  0% {
+    box-shadow: inset 0 0 60px rgba(255, 123, 28, 0.35), inset 0 0 120px rgba(251, 191, 36, 0.2);
+  }
+  100% {
+    box-shadow: inset 0 0 90px rgba(255, 46, 76, 0.45), inset 0 0 160px rgba(255, 123, 28, 0.35);
+  }
+}
+
+.last-order-active {
+  box-shadow: inset 0 0 70px rgba(255, 46, 76, 0.45);
+}
+
+/* ネオン文字 */
+.neon-orange {
+  text-shadow: 0 0 8px rgba(255, 123, 28, 0.8), 0 0 20px rgba(255, 123, 28, 0.45);
+}
+.neon-red {
+  text-shadow: 0 0 8px rgba(255, 46, 76, 0.9), 0 0 22px rgba(255, 46, 76, 0.55);
+}
+.neon-gold {
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.85), 0 0 18px rgba(251, 191, 36, 0.4);
+}
+
+/* 画面シェイク（ミス時） */
+.shake {
+  animation: screenShake 0.32s cubic-bezier(.36,.07,.19,.97) both;
+}
+.shake-strong {
+  animation: screenShakeStrong 0.45s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes screenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-8px, 3px, 0) rotate(-0.6deg); }
+  35% { transform: translate3d(8px, -3px, 0) rotate(0.6deg); }
+  55% { transform: translate3d(-6px, 2px, 0) rotate(-0.4deg); }
+  75% { transform: translate3d(6px, -2px, 0) rotate(0.4deg); }
+}
+@keyframes screenShakeStrong {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-14px, 5px, 0) rotate(-1.3deg); }
+  28% { transform: translate3d(14px, -5px, 0) rotate(1.3deg); }
+  45% { transform: translate3d(-11px, 4px, 0) rotate(-0.9deg); }
+  62% { transform: translate3d(11px, -4px, 0) rotate(0.9deg); }
+  80% { transform: translate3d(-6px, 2px, 0) rotate(-0.4deg); }
+}
+
+/* 紙吹雪（乾杯ラッシュ用） */
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 55;
+  animation: confettiFall 1.35s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(75vh) rotate(540deg); opacity: 0; }
+}
+
+/* 伝票カード */
+.slip-card {
+  background: var(--paper-bg);
+  color: #291a10;
+  position: relative;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.slip-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d97706 0px,
+    #d97706 10px,
+    #b91c1c 10px,
+    #b91c1c 20px
+  );
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+
+/* 正解時の飛び出しアニメーション */
+.fly-out-right {
+  animation: flyOutRight 0.26s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes flyOutRight {
+  0% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateX(130%) scale(0.85) rotate(10deg); opacity: 0; }
+}
+
+/* フローティングスコア */
+.float-score {
+  position: fixed;
+  pointer-events: none;
+  font-weight: 900;
+  z-index: 60;
+  animation: floatUp 0.75s ease-out forwards;
+}
+@keyframes floatUp {
+  0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+  30% { transform: translate(-50%, -22px) scale(1.18); opacity: 1; }
+  100% { transform: translate(-50%, -62px) scale(0.95); opacity: 0; }
+}
+
+/* バナー演出 */
+.banner-pop {
+  animation: bannerPop 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes bannerPop {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+  18% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  78% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -60%) scale(1.05); opacity: 0; }
+}
+
+/* ツッコミ吹き出し */
+.tsukkomi-pop {
+  animation: tsukkomiPop 0.75s ease-out forwards;
+}
+@keyframes tsukkomiPop {
+  0% { transform: translate(-50%, 8px) scale(0.7); opacity: 0; }
+  18% { transform: translate(-50%, 0) scale(1.06); opacity: 1; }
+  80% { transform: translate(-50%, -4px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -14px) scale(0.95); opacity: 0; }
+}
+
+/* ドリンクボタンの押し心地 */
+.drink-btn {
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.12s ease;
+}
+.drink-btn:active, .drink-btn.pressed {
+  transform: translateY(3px) scale(0.96);
+}
+
+/* スクロールバー装飾 */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(251,191,36,0.35);
+  border-radius: 999px;
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ワンオペ爆速ドリンク場（ノンアル充実版）</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- カスタムスタイル -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="flex flex-col items-center justify-between min-h-[100dvh] p-2 sm:p-4">
+
+  <!-- ゲーム全体ラッパー -->
+  <div id="app-root" class="w-full max-w-4xl flex flex-col flex-1 relative rounded-2xl border border-amber-900/60 bg-[#21140d]/90 shadow-2xl overflow-hidden">
+    <div class="w-full h-2 bg-gradient-to-r from-amber-700 via-orange-500 to-red-600 opacity-90"></div>
+
+    <!-- ==================== 1. タイトル画面 ==================== -->
+    <section id="screen-title" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/20 border border-red-500/50 text-red-300 text-xs sm:text-sm font-bold tracking-wider">
+        <span>🏮</span> 金曜夜・満席カウンター60秒スコアアタック
+      </div>
+
+      <div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-amber-300 neon-orange leading-tight">
+          ワンオペ爆速ドリンク場
+        </h1>
+        <p class="mt-1.5 text-emerald-300 font-bold text-xs sm:text-sm">
+          〜 お酒4種 × ノンアル4種 充実版 〜
+        </p>
+        <p class="mt-1 text-amber-100/80 text-sm sm:text-base">
+          鳴り止まない注文を60秒間ひたすら捌ききれ！
+        </p>
+      </div>
+
+      <!-- ルール＆操作ガイド -->
+      <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+        <div class="rounded-xl bg-[#2d1c12] border border-amber-800/50 p-3.5">
+          <div class="text-amber-400 font-bold text-sm mb-1.5 flex items-center gap-1.5">
+            <span>🍺</span> 基本ルール
+          </div>
+          <ul class="text-xs sm:text-sm text-amber-100/85 space-y-1 leading-relaxed">
+            <li>・一番左の<strong class="text-amber-300">「現在の注文」</strong>を見てドリンクを提供！</li>
+            <li>・<strong class="text-sky-300">氷抜き</strong> / <strong class="text-amber-300">メガ</strong>指定は先にトグルをON！</li>
+            <li>・<strong class="text-emerald-300">ノンアル注文にお酒を出すと大減点＆猛ツッコミ！</strong></li>
+            <li>・10コンボごとに<strong class="text-orange-300">乾杯ラッシュ</strong>、残り10秒は<strong class="text-red-400">スコア2倍</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-[#2d1c12] border border-amber-800/50 p-3.5">
+          <div class="text-amber-400 font-bold text-sm mb-1.5 flex items-center gap-1.5">
+            <span>⌨️</span> 操作方法（タップ＆キー両対応）
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-[11px] sm:text-xs text-amber-100/90">
+            <div class="bg-amber-950/60 border border-amber-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-amber-300 font-bold">1</kbd> 生ビール</div>
+            <div class="bg-emerald-950/60 border border-emerald-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-emerald-300 font-bold">5</kbd> ノンアルビール</div>
+            <div class="bg-amber-950/60 border border-amber-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-amber-300 font-bold">2</kbd> ハイボール</div>
+            <div class="bg-emerald-950/60 border border-emerald-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-emerald-300 font-bold">6</kbd> ノンアルカシオレ</div>
+            <div class="bg-amber-950/60 border border-amber-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-amber-300 font-bold">3</kbd> 冷酒</div>
+            <div class="bg-emerald-950/60 border border-emerald-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-emerald-300 font-bold">7</kbd> 黒烏龍茶</div>
+            <div class="bg-amber-950/60 border border-amber-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-amber-300 font-bold">4</kbd> 赤ワイン</div>
+            <div class="bg-emerald-950/60 border border-emerald-700/40 rounded-lg px-2 py-1"><kbd class="font-mono text-emerald-300 font-bold">8</kbd> ジンジャーエール</div>
+            <div class="col-span-2 bg-black/35 rounded-lg px-2 py-1 text-center"><kbd class="font-mono text-sky-300 font-bold">Q</kbd> 氷抜き / <kbd class="font-mono text-yellow-300 font-bold">W</kbd> メガサイズ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md mt-1">
+        <button id="btn-start" class="w-full sm:flex-1 py-4 px-6 rounded-2xl bg-gradient-to-b from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-black text-xl shadow-[0_6px_0_#7f1d1d] active:translate-y-1 active:shadow-[0_2px_0_#7f1d1d] transition cursor-pointer whitespace-nowrap">
+          開店する！（スタート）
+        </button>
+        <button id="btn-open-ranking-title" class="w-full sm:w-auto shrink-0 py-4 px-5 rounded-2xl bg-[#3a2518] hover:bg-[#4b3121] border border-amber-600/50 text-amber-200 font-bold text-base shadow-[0_4px_0_#1a0f09] active:translate-y-1 transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+          <span>🏆</span> ランキング
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs text-amber-200/60">
+        <button id="btn-sound-title" class="px-3 py-1.5 rounded-lg bg-black/30 hover:bg-black/50 border border-amber-800/40 text-amber-200 transition cursor-pointer">
+          🔊 サウンド: ON
+        </button>
+        <span id="online-status-badge" class="px-3 py-1.5 rounded-lg bg-black/30 border border-amber-800/40">
+          🌐 ランキング準備中...
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. プレイ画面 ==================== -->
+    <section id="screen-play" class="hidden flex-1 flex flex-col justify-between p-2.5 sm:p-4 gap-2.5 sm:gap-3 relative">
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#160d08]/80 border border-amber-900/60 rounded-xl px-3 py-2">
+          <div class="flex items-center gap-3 sm:gap-5">
+            <div>
+              <div class="text-[10px] sm:text-xs text-amber-300/70 font-bold leading-none">SCORE</div>
+              <div id="hud-score" class="text-xl sm:text-3xl font-black text-amber-300 neon-gold tabular-nums leading-tight">0</div>
+            </div>
+            <div class="h-7 w-px bg-amber-900/70"></div>
+            <div>
+              <div class="text-[10px] sm:text-xs text-amber-300/70 font-bold leading-none">COMBO</div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="hud-combo" class="text-lg sm:text-2xl font-black text-orange-400 tabular-nums">0</span>
+                <span id="hud-mult" class="text-xs sm:text-sm font-extrabold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/40">x1.0</span>
+              </div>
+            </div>
+            <div class="hidden sm:block h-7 w-px bg-amber-900/70"></div>
+            <div class="hidden sm:block">
+              <div class="text-xs text-amber-300/70 font-bold leading-none">提供数</div>
+              <div id="hud-served" class="text-xl font-black text-amber-100 tabular-nums">0杯</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="text-right mr-1">
+              <div class="text-[10px] sm:text-xs text-amber-300/70 font-bold leading-none">TIME</div>
+              <div id="hud-time" class="text-xl sm:text-3xl font-black text-white tabular-nums leading-tight">60.0</div>
+            </div>
+            <button id="btn-sound-play" title="サウンド切替" class="p-2 rounded-lg bg-[#2e1d13] hover:bg-[#3f291c] border border-amber-800/50 text-base cursor-pointer">🔊</button>
+            <button id="btn-retry-play" title="リトライ" class="p-2 rounded-lg bg-[#2e1d13] hover:bg-[#3f291c] border border-amber-800/50 text-xs sm:text-sm font-bold text-amber-200 cursor-pointer">↻</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-3 bg-black/50 rounded-full overflow-hidden border border-amber-900/50">
+          <div id="time-bar" class="h-full w-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 transition-[width] duration-75"></div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs min-h-[22px] px-1">
+          <div id="status-badges" class="flex items-center gap-2 flex-wrap"></div>
+          <div class="sm:hidden text-amber-200/80 font-bold">提供: <span id="hud-served-mobile">0</span>杯</div>
+        </div>
+      </div>
+
+      <!-- 注文伝票レーン -->
+      <div class="relative flex-1 flex flex-col justify-center my-1">
+        <div class="w-full rounded-2xl bg-[#180f0a]/90 border-2 border-amber-900/60 p-2.5 sm:p-4 relative overflow-hidden min-h-[210px] sm:min-h-[240px] flex flex-col justify-center">
+          <div class="flex items-center justify-between text-[11px] font-bold text-amber-400/70 mb-2 px-1">
+            <span>◀ 現在の注文（最優先）</span>
+            <span>次の注文（先読み） ▶</span>
+          </div>
+          <div id="order-lane" class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch relative"></div>
+        </div>
+        <div id="tsukkomi-layer" class="pointer-events-none absolute inset-0 flex items-center justify-center z-40"></div>
+      </div>
+
+      <!-- 操作パネル -->
+      <div class="flex flex-col gap-2 bg-[#19100a]/90 border border-amber-900/60 rounded-2xl p-2 sm:p-3">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="toggle-no-ice" class="py-2 sm:py-2.5 px-3 rounded-xl border-2 border-sky-700/60 bg-[#172536] hover:bg-[#1e324a] text-sky-200 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+            <span class="px-1.5 py-0.5 rounded bg-black/40 text-xs font-mono text-sky-300">Q</span>
+            <span>🧊 氷抜き</span>
+            <span id="state-no-ice" class="text-xs px-2 py-0.5 rounded-full bg-black/40 text-sky-300/70">OFF</span>
+          </button>
+          <button id="toggle-mega" class="py-2 sm:py-2.5 px-3 rounded-xl border-2 border-amber-600/60 bg-[#33230c] hover:bg-[#463011] text-amber-200 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+            <span class="px-1.5 py-0.5 rounded bg-black/40 text-xs font-mono text-amber-300">W</span>
+            <span>💪 メガサイズ</span>
+            <span id="state-mega" class="text-xs px-2 py-0.5 rounded-full bg-black/40 text-amber-300/70">OFF</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-amber-950/35 border border-amber-700/50 p-1.5 sm:p-2">
+          <div class="text-[10px] sm:text-xs font-black text-amber-300 mb-1.5 px-1 flex items-center justify-between">
+            <span>🍺 アルコール（お酒）</span>
+            <span class="text-amber-300/60 font-mono hidden sm:inline">KEY: 1 - 4</span>
+          </div>
+          <div id="drink-buttons-alcohol" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <div class="rounded-xl bg-emerald-950/35 border border-emerald-600/50 p-1.5 sm:p-2">
+          <div class="text-[10px] sm:text-xs font-black text-emerald-300 mb-1.5 px-1 flex items-center justify-between">
+            <span>🌿 ノンアル・ソフドリ（0.00%）</span>
+            <span class="text-emerald-300/60 font-mono hidden sm:inline">KEY: 5 - 8</span>
+          </div>
+          <div id="drink-buttons-nonalc" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. リザルト画面 ==================== -->
+    <section id="screen-result" class="hidden flex-1 flex flex-col items-center justify-center p-4 sm:p-8 text-center gap-4">
+      <div>
+        <div class="text-xs sm:text-sm font-bold text-amber-300/80 tracking-wider">営業終了！お疲れさまでした</div>
+        <div id="res-title" class="mt-1 inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 font-black text-base sm:text-lg">
+          お冷や係見習い
+        </div>
+      </div>
+
+      <div class="w-full max-w-lg rounded-2xl bg-[#2a1a10] border-2 border-amber-700/60 p-4 sm:p-5 shadow-xl">
+        <div class="text-xs text-amber-200/70 font-bold">FINAL SCORE</div>
+        <div id="res-score" class="text-5xl sm:text-6xl font-black text-amber-300 neon-gold tabular-nums my-1">0</div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-4 border-t border-amber-800/50 text-xs sm:text-sm">
+          <div class="bg-black/25 rounded-xl p-2">
+            <div class="text-amber-300/70">提供杯数</div>
+            <div id="res-served" class="text-base sm:text-lg font-black text-white">0杯</div>
+          </div>
+          <div class="bg-emerald-950/40 border border-emerald-700/40 rounded-xl p-2">
+            <div class="text-emerald-300/80">うちノンアル</div>
+            <div id="res-nonalc-served" class="text-base sm:text-lg font-black text-emerald-300">0杯</div>
+          </div>
+          <div class="bg-black/25 rounded-xl p-2">
+            <div class="text-amber-300/70">最大コンボ</div>
+            <div id="res-max-combo" class="text-base sm:text-lg font-black text-orange-400">0</div>
+          </div>
+          <div class="bg-black/25 rounded-xl p-2">
+            <div class="text-amber-300/70">正確率</div>
+            <div id="res-accuracy" class="text-base sm:text-lg font-black text-sky-300">100%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-lg rounded-2xl bg-[#1c110b] border border-amber-800/50 p-3.5 sm:p-4 space-y-2 text-left">
+        <div class="text-xs sm:text-sm font-black text-amber-300 flex items-center gap-1.5">
+          <span>🏆</span> ランキングに登録
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="input-nickname" type="text" maxlength="14" placeholder="ニックネーム（空欄で名無しのバイト）" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/40 border border-amber-700/60 text-white placeholder-amber-200/40 text-sm focus:outline-none focus:border-amber-400" />
+          <button id="btn-submit-score" class="px-5 py-2.5 rounded-xl bg-gradient-to-b from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-stone-950 font-black text-sm shadow-md cursor-pointer transition disabled:opacity-50 whitespace-nowrap">
+            登録する
+          </button>
+        </div>
+        <div id="register-msg" class="text-xs min-h-[16px] text-amber-300/90"></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 w-full max-w-lg">
+        <button id="btn-play-again" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-b from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-black text-base shadow-[0_4px_0_#7f1d1d] active:translate-y-0.5 transition cursor-pointer whitespace-nowrap">
+          もう1回シフトに入る！
+        </button>
+        <button id="btn-open-ranking-result" class="py-3.5 px-5 rounded-xl bg-[#3a2518] hover:bg-[#4b3121] border border-amber-600/50 text-amber-200 font-bold text-base cursor-pointer transition whitespace-nowrap">
+          🏆 ランキングを見る
+        </button>
+        <button id="btn-back-title" class="py-3.5 px-4 rounded-xl bg-black/30 hover:bg-black/50 border border-amber-900/60 text-amber-200/80 font-bold text-sm cursor-pointer transition whitespace-nowrap">
+          タイトルへ
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ランキングモーダル ==================== -->
+  <div id="modal-ranking" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-xl max-h-[88dvh] flex flex-col rounded-2xl bg-[#24160e] border-2 border-amber-600/60 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 bg-[#190f0a] border-b border-amber-900/60">
+        <div class="font-black text-lg text-amber-300 flex items-center gap-2">
+          <span>🏆</span> <span id="ranking-modal-title">ランキング</span>
+        </div>
+        <button id="btn-close-ranking" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-amber-100 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 p-2 gap-2 bg-[#1d120c]">
+        <button id="tab-alltime" class="py-2 rounded-xl font-black text-sm bg-amber-500 text-stone-950 cursor-pointer transition">歴代 TOP20</button>
+        <button id="tab-today" class="py-2 rounded-xl font-bold text-sm bg-black/30 text-amber-200/80 hover:bg-black/50 cursor-pointer transition">今日の TOP20</button>
+      </div>
+
+      <div id="my-rank-banner" class="hidden mx-3 mt-2 px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs sm:text-sm text-amber-200 font-bold flex items-center justify-between">
+        <span id="my-rank-text">あなたの順位：-</span>
+        <span id="my-rank-score" class="text-amber-300 font-black"></span>
+      </div>
+
+      <div id="ranking-body" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2 min-h-[260px]">
+        <div class="text-center text-amber-200/60 py-10 text-sm">読み込み中...</div>
+      </div>
+
+      <div class="px-4 py-2.5 bg-[#190f0a] border-t border-amber-900/60 flex items-center justify-between text-xs text-amber-200/60">
+        <span id="ranking-count-info">全0件の記録</span>
+        <button id="btn-refresh-ranking" class="px-3 py-1 rounded-lg bg-amber-900/40 hover:bg-amber-800/50 text-amber-200 cursor-pointer">↻ 更新</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メインスクリプト（ES Modules） -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
